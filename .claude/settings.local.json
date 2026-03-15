@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:oceanchildcrafts.com)",
+      "WebSearch",
+      "WebFetch(domain:www.revivalpixel.com)",
+      "WebFetch(domain:www.alfdesigngroup.com)",
+      "Bash(cd:*)",
+      "Bash(npx:*)",
+      "Bash(cp:*)",
+      "Bash(npm install:*)",
+      "Bash(curl:*)",
+      "Bash(find:*)"
+    ]
+  }
+}

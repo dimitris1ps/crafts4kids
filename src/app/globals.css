@@ -1,26 +1,131 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ============================================
+   CRAFTS4KIDS DESIGN TOKENS
+   ============================================ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* --- Colors: Primary --- */
+  --color-coral: #FF6B6B;
+  --color-coral-dark: #D94848;
+  --color-sky: #4D96FF;
+  --color-sky-dark: #3A6FD8;
+  --color-mint: #6BCB77;
+  --color-mint-dark: #4CA85A;
+
+  /* --- Colors: Secondary --- */
+  --color-yellow: #FFD93D;
+  --color-yellow-dark: #D4A800;
+  --color-peach: #FFB4A2;
+  --color-lavender: #CDB4DB;
+
+  /* --- Colors: Neutrals --- */
+  --color-warm-white: #FFFDF8;
+  --color-soft-gray: #F3F4F6;
+  --color-border-gray: #E5E7EB;
+  --color-text: #333333;
+  --color-text-secondary: #6B7280;
+  --color-text-muted: #9CA3AF;
+
+  /* --- Colors: Category Tints --- */
+  --color-tint-paper: #EBF2FF;
+  --color-tint-recycled: #E8F8EA;
+  --color-tint-holiday: #FFEDED;
+  --color-tint-animal: #FFF8E0;
+  --color-tint-seasonal: #FFF0EC;
+  --color-tint-printable: #F5EFF8;
+
+  /* --- Typography --- */
+  --font-primary: var(--font-nunito);
+  --font-accent: var(--font-patrick-hand);
+
+  /* --- Spacing (8pt grid) --- */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  --spacing-20: 80px;
+
+  /* --- Border Radius --- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --radius-full: 9999px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* --- Elevation Shadows (warm-toned) --- */
+:root {
+  --shadow-0: none;
+  --shadow-1: 0 1px 3px rgba(51, 33, 29, 0.08), 0 1px 2px rgba(51, 33, 29, 0.06);
+  --shadow-2: 0 4px 8px rgba(51, 33, 29, 0.08), 0 2px 4px rgba(51, 33, 29, 0.04);
+  --shadow-3: 0 8px 24px rgba(51, 33, 29, 0.12), 0 4px 8px rgba(51, 33, 29, 0.06);
+  --shadow-4: 0 16px 40px rgba(51, 33, 29, 0.16), 0 8px 16px rgba(51, 33, 29, 0.08);
+
+  /* Claymorphism card shadow */
+  --shadow-clay: 0 8px 24px rgba(51, 33, 29, 0.10),
+    0 4px 8px rgba(51, 33, 29, 0.06),
+    inset 0 2px 4px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.03);
+}
+
+/* --- Base Styles --- */
+body {
+  background: var(--color-warm-white);
+  color: var(--color-text);
+  font-family: var(--font-primary), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* --- Paper Grain Texture --- */
+.paper-texture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* --- Scroll Snap for Carousels --- */
+.snap-x-mandatory {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.snap-start {
+  scroll-snap-align: start;
+}
+
+/* --- Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* --- Focus Ring --- */
+:focus-visible {
+  outline: 3px solid var(--color-sky);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* --- Safe Area (iOS) --- */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
